@@ -183,13 +183,14 @@ step_nvidia() {
   log "Installing NVIDIA drivers (akmod-nvidia + CUDA + VAAPI) & multimedia codecs..."
   sudo dnf install -y \
     akmod-nvidia \
-    xorg-x11-drv-nvidia-cuda \
-    nvidia-vaapi-driver \
-    libva-utils
+    xorg-x11-drv-nvidia-cuda
+  sudo dnf install -y --skip-unavailable \
+    libva-nvidia-driver \
+    libva-utils || true
 
   log "Swapping to full ffmpeg & GStreamer codecs..."
   sudo dnf swap -y ffmpeg-free ffmpeg --allowerasing || true
-  sudo dnf install -y \
+  sudo dnf install -y --skip-unavailable \
     gstreamer1-plugins-bad-freeworld \
     gstreamer1-plugins-ugly \
     gstreamer1-plugin-openh264 || true
@@ -208,7 +209,7 @@ step_nvidia() {
 
 step_vm() {
   log "Installing QEMU/KVM + virt-manager + UEFI/TPM + SPICE USB redirection..."
-  sudo dnf install -y \
+  sudo dnf install -y --skip-unavailable \
     qemu-kvm \
     libvirt \
     virt-install \
